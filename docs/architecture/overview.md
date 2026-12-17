@@ -37,20 +37,23 @@ service for other people's agents.
   *and* the vendor experience (onboarding, listings, availability, quote responses, bookings,
   payouts). Neither is a "later" milestone. Vendor onboarding opens first as a private beta, so
   there is supply when planners arrive (see [roadmap](../roadmap.md)).
-- **Event types: weddings and corporate events.**
+- **Event types: weddings, corporate events and birthday parties.**
 
 | Event type | Subtypes in MVP | What makes it different |
 |---|---|---|
 | **Wedding** | Ceremony, reception, rehearsal dinner (as *segments* of one event) | Long lead time (6–18 months). 50–250 guests. Many vendor categories. Couples plan together, often with family or a professional planner. Emotional and high-stakes: tone and trust matter |
 | **Corporate** | Offsite / retreat, conference or summit (≤ 500 attendees), company party, client event, meeting | Shorter lead time (weeks to months). Company buyer: budget owners, approvals, invoices with company billing details, cost centres. Several colleagues collaborate. AV and production matter |
+| **Birthday party** | Kids' party, milestone birthday (30th, 40th, 50th…), surprise party | Short lead time (1–8 weeks). Smaller budgets (often $300–$10k) and 10–100 guests. Often **at home or at a party venue** (vendors come to you). Kids' parties centre on entertainment and activities, with **child-safety** expectations for vendors. Surprise parties are planned by friends and family, and the guest of honour must not see the plan. Price-sensitive and fast-moving: instant-book and quick quotes matter |
 
-Other event types (birthdays, baby showers, public ticketed events…) are **out of scope for the
-MVP**. The agent says so politely and offers a waitlist (F-001 FR-11).
+Other event types (baby showers, graduations, anniversaries, public ticketed events…) are
+**out of scope for the MVP**. The agent says so politely and offers a waitlist (F-001 FR-11).
 
 MVP vendor categories (shared catalogue, tagged by the event types they serve):
-venues, catering, bar service, photography, videography, florals and décor, music (DJ / band),
-hair and makeup, officiants, cakes and desserts, rentals (furniture, tableware, tents), AV and
-production, team-building and activities, transport.
+venues (including party venues and private dining rooms), catering, bar service, photography,
+videography, florals and décor (including balloons), music (DJ / band), hair and makeup,
+officiants, cakes and desserts, rentals (furniture, tableware, tents, inflatables), AV and
+production, team-building and activities, **entertainment** (magicians, characters, face
+painting, kids' activities), photo booths, transport.
 
 Also out of scope for the MVP: ticketing and RSVPs, guest-facing websites, native mobile apps
 (the responsive web app comes first), and multi-currency payouts outside the launch market.
@@ -354,6 +357,8 @@ debugging. Product analytics events are defined per spec (a "Telemetry" section 
   "let's continue tomorrow" UX when it is reached.
 - Prompt-cache-friendly agent design: a stable system prompt and a deterministic tool list.
 - Per-route effort tuning and a cheaper worker model for bulk listing analysis (agent-design §3).
+- Session budget and effort **per event type**: birthday conversations get a smaller budget than
+  weddings, because booking values are smaller (R-11).
 - Dashboard: cost per conversation, per planned event, per booking.
 
 ### 8.6 Internationalisation
@@ -394,11 +399,14 @@ Agent versions are promoted between environments along with app releases.
 | R-6 | Corporate buyers expect invoices, approvals and sometimes SSO and security reviews. | F-008 covers company workspaces, invoices and approvers in the MVP. SAML SSO and security questionnaires come after the MVP. |
 | R-8 | External agents abusing the API (spam RFQs to vendors, scraping the catalogue). | Scoped OAuth grants, rate limits, anomaly suspension, approvals or mandates for anything that contacts vendors (F-009 FR-10). |
 | R-9 | Third-party agents mis-describing what they're doing to the person. | Approval requests show our own server-generated summary of the exact payload, never the agent's description. |
+| R-10 | Child safety at kids' birthday parties. | Kids' entertainment vendors must declare background checks and liability insurance (F-002 FR-1d), shown as badges. Ops verification process before launch (OQ-5). |
+| R-11 | Unit economics on small birthday bookings ($300–$1,000): agent cost per conversation could eat the commission. | Cost per conversation is tracked per event type (§8.5). Lower session budget and effort for birthday conversations, tuned with evals. Instant-book shortens conversations. |
 | R-7 | Wedding lead times (6–18 months) mean bookings and payouts span long periods. | Cancellation policy snapshots, scheduled balance payments (post-MVP), and long-lived quote validity are modelled from day one. |
 | R-3 | Vendors don't answer quote requests fast. | SLAs, reminders and expiry in F-004. The agent sets expectations. |
 | R-4 | Agent hallucinating prices or availability. | The agent may state prices only from tool results. Evals enforce it. Cards render data from the DB, not from model text. |
 | R-5 | Chargebacks and disputes. | Deposits held by the payment provider. Ops dispute tooling (later milestone). |
-| OQ-1 | Launch market (city / country)? | Event types **resolved**: weddings + corporate. Launch geography still open. Assumed: one US metro. |
+| OQ-1 | Launch market (city / country)? | Event types **resolved**: weddings, corporate events and birthday parties. Launch geography still open. Assumed: one US metro. |
+| OQ-5 | How do we verify child-safety claims (background checks, insurance) for kids' entertainment vendors? | Ops and legal. MVP proposal: self-attestation + document upload + manual review before the badge shows. |
 | OQ-2 | Commission model (planner fee, vendor fee, or both)? | Product decision. Affects F-005. |
 | OQ-3 | Retention period for agent transcripts? | Legal review. |
 | OQ-4 | Do vendors get their own conversational agent in v1 or just drafting assistance? | Assumed drafting-only (F-002, F-004). |

@@ -19,6 +19,8 @@
 | **Agent Gateway** | The API component that runs agent sessions and relays their events to browsers. |
 | **Tool Gateway** | The API component that runs custom tool calls as the collaborator whose message triggered them. |
 | **Segment** | A part of an event with its own time, guest count and venue needs (wedding ceremony, reception, rehearsal dinner; conference sessions). |
+| **Guest of honour** | The person a birthday party is for. For kids' parties only their age (and optionally a first name) is stored. |
+| **At-home event** | An event at the planner's own address: no venue search, vendors travel to the planner, and the full address is shared only after booking. |
 | **Collaborator** | A user with a role (owner, editor, viewer) on an event: a partner, a family member, a professional planner, a colleague. |
 | **Company workspace** | An organization of type `planner_company` that owns corporate events and holds billing details and an approval policy. |
 | **Approver** | A company workspace member allowed to confirm bookings above the workspace's approval threshold. |

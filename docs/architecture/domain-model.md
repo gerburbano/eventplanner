@@ -46,7 +46,8 @@ erDiagram
 | Conversation | `Conversation` | Belongs to one event. Any collaborator with `editor` or `owner` role may post. Maps to exactly one agent session |
 | Workspace | `Workspace` | A personal or `planner_company` org. Company workspaces hold billing details and the approval policy (F-008) |
 
-`Event.type ∈ { wedding, corporate }` in the MVP. Corporate subtypes: `offsite`, `conference`,
+`Event.type ∈ { wedding, corporate, birthday }` in the MVP. Birthday subtypes: `kids`,
+`milestone`, with a `surprise` flag and an `at_home` flag (no venue). Corporate subtypes: `offsite`, `conference`,
 `company_party`, `client_event`, `meeting`. Weddings use segments (`ceremony`, `reception`,
 `rehearsal_dinner`).
 

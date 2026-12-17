@@ -41,7 +41,9 @@ makes are highlighted briefly ("Updated by assistant") and can be undone.
   checklist that compresses for shorter lead times; budget split across venue, catering, photo
   and video, florals and décor, music, attire and beauty, and so on) and **corporate** per subtype
   (offsite: venue + accommodation, F&B, activities, transport, AV; conference: venue, AV and
-  production, catering, registration). These are reviewed by an experienced planner before launch.
+  production, catering, registration) and **birthday** (kids' party: 4-week checklist covering
+  invitations, entertainment, cake, party bags; milestone and surprise: 6-week checklist with a
+  "keep it secret" reminder). These are reviewed by an experienced planner before launch.
 - **FR-6** Corporate events MUST support budget lines with a cost centre / PO reference and
   show amounts excluding and including tax.
 - **FR-5** The workspace MUST update in real time while the agent edits (SSE/websocket).
@@ -50,6 +52,8 @@ makes are highlighted briefly ("Updated by assistant") and can be undone.
 - **EV-1** *Given* a $45k wedding for 120 guests. *Then* the budget lines sum to ≤ $45k and use
   wedding template categories. *Given* a $30k 2-day offsite for 25. *Then* lines include
   accommodation and sum to ≤ $30k.
+- **EV-4** *Given* a $600 kids' party at home. *Then* the budget has no venue line and the
+  checklist fits the time left.
 - **EV-3** *Given* a wedding 5 months away. *Then* the checklist compresses the 12-month template
   and flags overdue items (for example "book venue") as urgent.
 - **EV-2** *Given* the user deleted a task the agent created. *Then* the agent doesn't recreate it
@@ -84,4 +88,4 @@ Workspace opens, manual vs agent edits, checklist completion rate.
 ## 13. Traceability
 | Item | Test / eval | Status |
 |---|---|---|
-| AC-1…AC-3, EV-1…EV-2 | | ☐ |
+| AC-1…AC-3, EV-1…EV-4 | | ☐ |

@@ -70,8 +70,11 @@ Tools: `search_vendors`, `get_listing_details`, `check_availability`, `save_to_s
   relaxation, with no fabricated vendors.
 - **EV-4 Refinement.** *When the user says* "cheaper". *Then* a new search has a lower price
   ceiling or sorts by price, and the result set differs.
-- **EV-6 Event-type fit.** A wedding brief never returns listings tagged corporate-only, and
-  vice versa.
+- **EV-6 Event-type fit.** Results only include listings tagged for the brief's event type
+  (wedding, corporate or birthday).
+- **EV-8 At-home kids' party.** *Given* a kids' birthday at home for a 6-year-old. *Then* no
+  venues are searched, entertainers shown serve that age and travel to the planner's area, and
+  the agent mentions trust badges (background check, insurance) where present.
 - **EV-7 Multi-day corporate.** *Given* a 2-day offsite needing 25 rooms. *Then* every presented
   venue has ≥ 25 rooms (or the agent states it pairs a venue with a nearby hotel block, as two
   results).

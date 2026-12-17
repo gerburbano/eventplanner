@@ -35,7 +35,10 @@ quote comparison card.
 - **FR-1** `request_quotes` MUST have permission policy `always_ask`. The approval card MUST show
   every recipient and the exact shared fields.
 - **FR-2** Planner contact details MUST NOT be shared in quote requests. Communication goes
-  through platform messaging (F-007).
+  through platform messaging (F-007). For at-home events, quote requests MUST share only the
+  neighbourhood or postcode area. The full address goes to the vendor only once a booking is
+  confirmed. For surprise parties, the agent MUST keep the guest of honour's name out of quote
+  requests unless the planner adds it.
 - **FR-3** Sign-up MUST be required before sending (ADR-0010).
 - **FR-4** Each RFQ MUST have an expiry (default 72 h, configurable). Vendors get email and
   in-app notifications, plus a reminder at 24 h.

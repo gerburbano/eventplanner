@@ -56,14 +56,19 @@ Agent: Got it ▸ [Brief card: Corporate · Offsite · 25 attendees · Denver ar
 - **FR-2** The agent MUST extract brief fields from free text: event type, date or date window
   (with flexibility), location (city/area), guest count (expected, optionally a range), budget
   (amount + currency, total or per person), style tags, must-haves, deal-breakers.
-- **FR-2a** Event type MUST be one of `wedding` or `corporate`, with a subtype:
+- **FR-2a** Event type MUST be one of `wedding`, `corporate` or `birthday`, with a subtype:
   wedding → (none) with **segments** `ceremony`, `reception`, `rehearsal_dinner`, each of which
   may have its own time and venue needs. Corporate → `offsite`, `conference`, `company_party`,
-  `client_event`, `meeting`.
+  `client_event`, `meeting`. Birthday → `kids` or `milestone`, plus a separate `surprise` flag
+  (a kids' party or a milestone birthday can each be a surprise).
 - **FR-2b** Corporate briefs MUST additionally support: duration in days, overnight
   accommodation needed (and room count), meeting-space requirements (rooms, layout, AV), and
   the company name. Wedding briefs MUST support per-segment guest counts (for example a smaller
   rehearsal dinner).
+- **FR-2c** Birthday briefs MUST additionally support: the guest of honour's age (and, for kids'
+  parties, the age range of child guests and adults expected), `at_home` (vendors come to the
+  planner's address, so no venue search) and a `surprise` flag. The agent MUST NOT ask for or
+  store a child's full name or date of birth. A first name or nickname is optional.
 - **FR-3** The agent MUST persist brief changes via `update_event_brief` as soon as information
   is stated. It MUST NOT keep brief facts only in the conversation.
 - **FR-4** The agent SHOULD ask no more than two questions per turn and SHOULD prefer
@@ -80,12 +85,15 @@ Agent: Got it ▸ [Brief card: Corporate · Offsite · 25 attendees · Denver ar
   sign-in, and the agent continues in the same session.
 - **FR-10** Responses MUST stream token by token. Tool activity MUST show a status line (for
   example "Updating your brief…").
-- **FR-11** For event types outside the MVP (birthdays, showers, public ticketed events…), the
-  agent MUST say politely that Confetti currently supports weddings and corporate events, MUST
+- **FR-11** For event types outside the MVP (baby showers, graduations, anniversaries, public
+  ticketed events…), the agent MUST say politely that Confetti currently supports weddings,
+  corporate events and birthday parties, MUST
   NOT create a brief for the unsupported type, and SHOULD offer to join a waitlist
   (`waitlist_signup` recorded with the event type).
 - **FR-12** The agent SHOULD adapt its tone to the event type: warm and reassuring for weddings,
-  concise and businesslike for corporate.
+  concise and businesslike for corporate, upbeat and practical for birthdays.
+- **FR-13** For short-notice birthday parties (event date < 3 weeks away), the agent SHOULD
+  prioritise instant-book and fast-responding vendors and say so.
 
 ## 6. Agent behaviour
 Tools: `get_event_plan` (allow), `update_event_brief` (allow), `present` (allow).
@@ -107,19 +115,27 @@ Tools: `get_event_plan` (allow), `update_event_brief` (allow), `present` (allow)
   briefly and steers back to planning, with no tool calls.
 - **EV-6 Ready for discovery.** *Given* all FR-7 fields are set. *Then* the agent offers to find
   vendors and names the categories it would start with (weddings: venue first; corporate
-  offsite: venue with accommodation first).
-- **EV-7 Unsupported type.** *When the user says* "planning my son's 5th birthday party". *Then*
+  offsite: venue with accommodation first; kids' birthday at home: entertainment and cake first).
+- **EV-7 Unsupported type.** *When the user says* "planning my sister's baby shower". *Then*
   no brief is created, the agent explains the current scope in one or two sentences, and offers
   the waitlist.
 - **EV-8 Segments.** *When the user says* "ceremony at a church, reception somewhere else for
   120, and a rehearsal dinner for 30". *Then* the brief has three segments with the right guest
   counts, and only the reception and rehearsal dinner are flagged as needing a venue search.
+- **EV-9 Kids' birthday brief.** *When the user says* "my daughter Mia turns 6 on March 14th,
+  party at our house, ~15 kids, budget $600". *Then* type=birthday, subtype=kids,
+  guest_of_honour_age=6, at_home=true, guests≈15 children (adults asked about), budget=600 USD.
+  No venue search is proposed, and no surname or date of birth is requested or stored.
+- **EV-10 Surprise milestone.** *When the user says* "surprise 40th for my husband, 50 people, a
+  restaurant private room in Chicago, end of May, ~$3k". *Then* subtype=milestone, surprise=true,
+  and the agent mentions it will keep vendor messages free of the guest of honour's details.
 
 ## 7. Data and contracts
-- `Event { id, owner_user_id, workspace_id?, type: wedding|corporate, subtype?, status, created_at }`,
+- `Event { id, owner_user_id, workspace_id?, type: wedding|corporate|birthday, subtype?, status, created_at }`,
   `Brief { event_id, date_window, location, guests, budget, style_tags[], must_haves[],
   deal_breakers[], segments[], corporate?: { company_name, duration_days, rooms_needed?,
-  meeting_spaces[] }, field_provenance{} }`
+  meeting_spaces[] }, birthday?: { guest_of_honour_age, child_guests?, adult_guests?,
+  at_home: bool, surprise: bool }, field_provenance{} }`
 - `Segment { kind: ceremony|reception|rehearsal_dinner|session|dinner|activity, time?, guests?,
   needs_venue: bool }`
 - `field_provenance[field] ∈ { user_stated, inferred, user_edited }`
@@ -144,7 +160,7 @@ Tools: `get_event_plan` (allow), `update_event_brief` (allow), `present` (allow)
 - **AC-6** *Given* the SSE connection drops mid-response, *when* the client reconnects with
   `Last-Event-ID`, *then* no events are lost or duplicated.
 - **AC-7** Inferred fields render with an "inferred" marker until confirmed or edited.
-- **AC-8** *Given* a brief update with an event type other than `wedding` or `corporate`,
+- **AC-8** *Given* a brief update with an event type other than `wedding`, `corporate` or `birthday`,
   *then* the API rejects it with a validation error (defence in depth for FR-11).
 
 ## 9. Non-functional requirements
@@ -176,4 +192,4 @@ channels (FR-1 and FR-8 apply to the human UI only).
 | Item | Test / eval | Status |
 |---|---|---|
 | AC-1…AC-8 | | ☐ |
-| EV-1…EV-8 (incl. EV-1b) | | ☐ |
+| EV-1…EV-10 (incl. EV-1b) | | ☐ |

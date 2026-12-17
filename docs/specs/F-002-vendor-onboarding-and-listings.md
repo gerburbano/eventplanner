@@ -41,7 +41,7 @@ Publishing requires an explicit click.
 - **FR-1a** Each listing MUST have one MVP category (venues, catering, bar service, photography,
   videography, florals and décor, music, hair and makeup, officiants, cakes and desserts,
   rentals, AV and production, team-building and activities, transport) and MUST be tagged with
-  the event types it serves (`wedding`, `corporate`, or both).
+  the event types it serves (any combination of `wedding`, `corporate` and `birthday`).
 - **FR-1b** Venue listings MUST support multiple spaces (for example a garden for the ceremony
   and a hall for the reception, or a plenary room plus breakouts) with per-space capacity by
   layout (seated, standing, theatre, classroom, boardroom) and, for corporate, overnight rooms
@@ -49,6 +49,10 @@ Publishing requires an explicit click.
 - **FR-1c** Vendors MUST be able to state wedding-specific terms (exclusive-vendor rules,
   minimum spend, ceremony fees) and corporate-specific terms (invoice payment accepted, tax ID
   on invoices, day-delegate rates).
+- **FR-1d** Listings that serve kids' parties (for example entertainers, inflatables, activities)
+  MUST state the suitable age range and whether staff have background checks and liability
+  insurance. The trust badge shows only after the supporting documents are reviewed (OQ-5).
+  Listings MAY offer **at-your-location** service with a travel radius and fee.
 - **FR-2** The Vendor Copilot MUST extract a listing draft (title, category, description,
   capacity, service area, packages, price rules, policies) from uploaded PDFs, images or text
   via `extract_listing_from_document`.
@@ -93,7 +97,8 @@ Tools (Vendor Copilot): `extract_listing_from_document` (allow), `update_listing
 - **NFR-1** Uploads up to 20 MB. PDF, PNG, JPG and DOCX.
 - **NFR-2** Launch gate (with ops): at least 15 published listings per core category (venues,
   catering, photography, music for weddings; venues with accommodation, catering, AV for
-  corporate) in the launch city before planners can sign up publicly.
+  corporate; party venues, entertainment, cakes and desserts, catering for birthdays) in the
+  launch city before planners can sign up publicly.
 
 ## 10. Telemetry
 Onboarding funnel (signup → draft → publish), time to publish, % of AI-drafted fields edited.

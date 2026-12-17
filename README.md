@@ -2,11 +2,12 @@
 
 > **Confetti** is a working codename. Rename freely.
 >
-> **MVP scope:** both sides of the marketplace from day one, and **weddings + corporate events**
-> only. Hosted on **AWS** ([ADR-0011](docs/adr/0011-cloud-platform-aws.md)).
+> **MVP scope:** both sides of the marketplace from day one, and **weddings, corporate events
+> and birthday parties** only. Hosted on **AWS** ([ADR-0011](docs/adr/0011-cloud-platform-aws.md)).
 
-Confetti is a two-sided marketplace where **planners** (couples planning a wedding, and teams
-organizing corporate offsites, conferences and company parties) plan an event by *talking to an AI planning agent*, and
+Confetti is a two-sided marketplace where **planners** (couples planning a wedding, teams
+organizing corporate offsites, conferences and company parties, and families and friends
+throwing birthday parties) plan an event by *talking to an AI planning agent*, and
 **vendors** (venues, caterers, photographers, DJs, florists, rentals…) list their services and
 answer quote requests, also with help from an agent.
 
